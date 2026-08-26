@@ -11,7 +11,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-for command_name in curl unzip; do
+for command_name in curl sha256sum unzip; do
     if ! command -v "${command_name}" >/dev/null 2>&1; then
         echo "Required command not found: ${command_name}" >&2
         exit 1
@@ -19,6 +19,41 @@ for command_name in curl unzip; do
 done
 
 mkdir -p -- "${models_dir}"
+
+download_silero_vad() {
+    local model_url="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx"
+    local expected_sha256="9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6"
+    local target_dir="${models_dir}/silero_vad"
+    local target_path="${target_dir}/silero_vad.onnx"
+    local download_path="${download_dir}/silero_vad.onnx"
+
+    if [[ -f "${target_path}" ]]; then
+        if echo "${expected_sha256}  ${target_path}" | sha256sum --check --status; then
+            echo "Already installed: silero_vad"
+            return
+        fi
+
+        echo "Existing Silero VAD model has an unexpected checksum: ${target_path}" >&2
+        exit 1
+    fi
+
+    if [[ -e "${target_dir}" ]]; then
+        echo "Model directory exists but is incomplete: ${target_dir}" >&2
+        exit 1
+    fi
+
+    echo "Downloading silero_vad..."
+    curl --fail --location --retry 3 --output "${download_path}" "${model_url}"
+
+    if ! echo "${expected_sha256}  ${download_path}" | sha256sum --check --status; then
+        echo "Downloaded Silero VAD model failed checksum verification." >&2
+        exit 1
+    fi
+
+    mkdir -p -- "${target_dir}"
+    mv -- "${download_path}" "${target_path}"
+    echo "Installed: ${target_path}"
+}
 
 download_model() {
     local model_name="$1"
@@ -52,6 +87,8 @@ download_model() {
     echo "Installed: ${target_dir}"
 }
 
+download_silero_vad
+
 download_model \
     "vosk-model-small-en-us-0.15" \
     "https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip"
@@ -64,4 +101,4 @@ download_model \
     "vosk-model-small-pl-0.22" \
     "https://alphacephei.com/vosk/models/vosk-model-small-pl-0.22.zip"
 
-echo "All Vosk models are installed."
+echo "All required public models are installed."

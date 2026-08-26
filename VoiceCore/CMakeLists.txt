@@ -189,10 +189,6 @@ install(FILES
 
 set(VOICECORE_REQUIRED_MODEL_FILES
     models/silero_vad/silero_vad.onnx
-    models/intent-classifier-ru/model_int8.onnx
-    models/intent-classifier-ru/labels.json
-    models/intent-classifier-ru/tokenizer/tokenizer.json
-    models/intent-classifier-ru/tokenizer/tokenizer_config.json
     models/vosk-model-small-ru-0.22/am/final.mdl
     models/vosk-model-small-ru-0.22/conf/model.conf
     models/vosk-model-small-ru-0.22/conf/mfcc.conf
