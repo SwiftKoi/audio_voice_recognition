@@ -1,0 +1,71 @@
+# Build directories and generated CMake files
+build/
+build-*/
+out/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+Makefile
+
+# Compiled objects, libraries, and executables
+*.d
+*.dwo
+*.gch
+*.pch
+*.o
+*.obj
+*.lo
+*.slo
+*.a
+*.lib
+*.la
+*.lai
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.out
+*.app
+*.ilk
+*.pdb
+
+# Dependencies and runtime model assets
+third_party/
+vcpkg_installed/
+models/
+imgui/
+tools/
+
+# Third-party dependency recipes are versioned; generated sources and
+# artifacts inside them are ignored.
+third_party_build/output/
+third_party_build/onnxruntime/onnxruntime-linux-x64-*/
+third_party_build/onnxruntime/*.tgz
+third_party_build/onnxruntime/*.tar.gz
+third_party_build/onnxruntime_extensions/output/
+third_party_build/sherpa_onnx/output/
+third_party_build/vosk/output/
+third_party_build/vosk/vosk-api/
+
+# IDE and editor files
+.vs/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Temporary files, logs, and caches
+.cache/
+Testing/
+*.tmp
+*.temp
+*.log
+*.bak
+
+# Local test data and packaged releases
+TestData/
+releases/
+*.wav

@@ -1,0 +1,18 @@
+services:
+  app-builder:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: builder
+    image: voice1c-builder:latest
+
+  voice-cli:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: voice1c:latest
+    devices:
+      - /dev/snd:/dev/snd
+    environment:
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}

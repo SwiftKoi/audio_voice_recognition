@@ -1,0 +1,4 @@
+# VoiceCore-specific local assets. Common C++ and CMake exclusions are
+# maintained in the repository-level .gitignore.
+/models/
+/third_party/

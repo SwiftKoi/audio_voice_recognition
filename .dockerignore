@@ -1,0 +1,23 @@
+.git
+out/
+build/
+third_party_build/
+tools/
+.vs/
+*.tmp
+*.log
+
+# Ignore Windows binaries and libraries
+*.dll
+*.lib
+*.exe
+*.pdb
+*.exp
+*.ilk
+
+# Ignore Windows third-party build folders
+VoiceCore/third_party/sherpa-onnx-md-debug/
+VoiceCore/third_party/sherpa-onnx-md-release/
+VoiceCore/third_party/vosk-win64-*/
+VoiceCore/third_party/onnxruntime-extensions/x64-Debug/
+VoiceCore/third_party/onnxruntime-extensions/x64-Release/
